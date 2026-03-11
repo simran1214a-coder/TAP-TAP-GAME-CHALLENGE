@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tap Tap Speed Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">TAP<span class="accent">RUSH</span></span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="home">🏠 Home</button>
+      <button class="nav-tab" data-tab="play">🎮 Play</button>
+      <button class="nav-tab" data-tab="leaderboard">🏆 Leaderboard</button>
+      <button class="nav-tab" data-tab="forum">💬 Forum</button>
+    </div>
+    <div class="nav-right">
+      <span class="user-badge" id="userBadge">Guest</span>
+    </div>
+  </nav>
+
+  <!-- ===================== HOME TAB ===================== -->
+  <section class="tab-content active" id="tab-home">
+    <div class="home-hero">
+      <div class="hero-glow"></div>
+      <h1 class="hero-title">TAP<br/><span class="accent">FASTER.</span><br/>RANK HIGHER.</h1>
+      <p class="hero-sub">The ultimate reflex battle. Tap as fast as humanly possible.<br/>Climb the leaderboard. Prove your speed.</p>
+      <div class="hero-stats">
+        <div class="stat-pill">⚡ <span id="totalGames">0</span> Games Played</div>
+        <div class="stat-pill">🏆 Top: <span id="globalBest">0</span> TPS</div>
+        <div class="stat-pill">👥 <span id="totalPlayers">0</span> Players</div>
+      </div>
+      <button class="cta-btn" id="homePlayBtn">START TAPPING →</button>
+    </div>
+
+    <!-- Difficulty Cards -->
+    <div class="section-title">Choose Your Challenge</div>
+    <div class="difficulty-grid">
+      <div class="diff-card" data-mode="easy">
+        <div class="diff-icon">🟢</div>
+        <div class="diff-name">Rookie</div>
+        <div class="diff-time">30 Seconds</div>
+        <div class="diff-desc">Perfect for beginners. Build your rhythm and warm up those fingers.</div>
+        <div class="diff-badge free">FREE</div>
+      </div>
+      <div class="diff-card" data-mode="medium">
+        <div class="diff-icon">🟡</div>
+        <div class="diff-name">Challenger</div>
+        <div class="diff-time">20 Seconds</div>
+        <div class="diff-desc">The sweet spot. Fast enough to hurt, short enough to survive.</div>
+        <div class="diff-badge free">FREE</div>
+      </div>
+      <div class="diff-card selected" data-mode="hard">
+        <div class="diff-icon">🔴</div>
+        <div class="diff-name">Elite</div>
+        <div class="diff-time">10 Seconds</div>
+        <div class="diff-desc">Pure raw speed. No room for errors. Only legends survive.</div>
+        <div class="diff-badge free">FREE</div>
+      </div>
+      <div class="diff-card locked" data-mode="blitz">
+        <div class="diff-icon">💜</div>
+        <div class="diff-name">Blitz Mode</div>
+        <div class="diff-time">5 Seconds</div>
+        <div class="diff-desc">Blink and you'll miss it. For the truly inhuman.</div>
+        <div class="diff-badge premium">PREMIUM</div>
+      </div>
+    </div>
+
+    <!-- Achievements Preview -->
+    <div class="section-title">Achievement Tiers</div>
+    <div class="achievements-row">
+      <div class="ach-card bronze">
+        <div class="ach-icon">🥉</div>
+        <div class="ach-name">Bronze Tapper</div>
+        <div class="ach-req">5+ TPS</div>
+      </div>
+      <div class="ach-card silver">
+        <div class="ach-icon">🥈</div>
+        <div class="ach-name">Silver Flash</div>
+        <div class="ach-req">8+ TPS</div>
+      </div>
+      <div class="ach-card gold">
+        <div class="ach-icon">🥇</div>
+        <div class="ach-name">Gold Storm</div>
+        <div class="ach-req">11+ TPS</div>
+      </div>
+      <div class="ach-card diamond">
+        <div class="ach-icon">💎</div>
+        <div class="ach-name">Diamond God</div>
+        <div class="ach-req">14+ TPS</div>
+      </div>
+      <div class="ach-card legend">
+        <div class="ach-icon">⚡</div>
+        <div class="ach-name">Legend</div>
+        <div class="ach-req">17+ TPS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAY TAB ===================== -->
+  <section class="tab-content" id="tab-play">
+
+    <!-- Game Setup Screen -->
+    <div class="game-screen" id="setupScreen">
+      <div class="setup-card">
+        <h2 class="setup-title">Ready to Tap?</h2>
+        <div class="name-input-wrap">
+          <label>Your Name</label>
+          <input type="text" id="playerName" placeholder="Enter your name..." maxlength="20"/>
+        </div>
+        <div class="mode-selector">
+          <label>Select Mode</label>
+          <div class="mode-btns">
+            <button class="mode-btn" data-time="30" data-label="Rookie">🟢 Rookie <span>30s</span></button>
+            <button class="mode-btn" data-time="20" data-label="Challenger">🟡 Challenger <span>20s</span></button>
+            <button class="mode-btn active" data-time="10" data-label="Elite">🔴 Elite <span>10s</span></button>
+            <button class="mode-btn locked-btn" data-time="5" data-label="Blitz">💜 Blitz <span>5s 👑</span></button>
+          </div>
+        </div>
+        <button class="start-btn" id="startBtn">⚡ START CHALLENGE</button>
+      </div>
+    </div>
+
+    <!-- Countdown Screen -->
+    <div class="game-screen hidden" id="countdownScreen">
+      <div class="countdown-wrap">
+        <div class="countdown-label">GET READY</div>
+        <div class="countdown-number" id="countdownNumber">3</div>
+        <div class="countdown-sub">Fingers on screen...</div>
+      </div>
+    </div>
+
+    <!-- Active Game Screen -->
+    <div class="game-screen hidden" id="gameScreen">
+      <div class="game-hud">
+        <div class="hud-block">
+          <div class="hud-label">TAPS</div>
+          <div class="hud-value" id="tapCount">0</div>
+        </div>
+        <div class="hud-block timer-block">
+          <div class="hud-label">TIME</div>
+          <div class="hud-value timer-val" id="timerDisplay">10</div>
+        </div>
+        <div class="hud-block">
+          <div class="hud-label">TPS</div>
+          <div class="hud-value" id="tpsDisplay">0.0</div>
+        </div>
+      </div>
+
+      <div class="tap-area-wrapper">
+        <div class="tap-ripple-container" id="rippleContainer"></div>
+        <button class="tap-btn" id="tapBtn">
+          <span class="tap-btn-inner">
+            <span class="tap-icon">👆</span>
+            <span class="tap-text">TAP!</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="combo-display" id="comboDisplay"></div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="game-screen hidden" id="resultScreen">
+      <div class="result-card">
+        <div class="result-badge" id="resultBadge">🥇</div>
+        <div class="result-tier" id="resultTier">Gold Storm</div>
+        <div class="result-name" id="resultName">Player</div>
+
+        <div class="result-stats">
+          <div class="res-stat">
+            <div class="res-stat-val" id="resTaps">0</div>
+            <div class="res-stat-label">Total Taps</div>
+          </div>
+          <div class="res-stat highlight">
+            <div class="res-stat-val" id="resTPS">0.0</div>
+            <div class="res-stat-label">Taps/Second</div>
+          </div>
+          <div class="res-stat">
+            <div class="res-stat-val" id="resMode">Elite</div>
+            <div class="res-stat-label">Mode</div>
+          </div>
+        </div>
+
+        <div class="result-rank-wrap">
+          <div class="rank-label">YOUR RANK</div>
+          <div class="rank-value" id="resultRank">#1</div>
+        </div>
+
+        <div class="result-actions">
+          <button class="res-btn primary" id="playAgainBtn">🔁 Play Again</button>
+          <button class="res-btn secondary" id="viewLeaderboardBtn">🏆 Leaderboard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LEADERBOARD TAB ===================== -->
+  <section class="tab-content" id="tab-leaderboard">
+    <div class="lb-header">
+      <h2 class="lb-title">🏆 Hall of Champions</h2>
+      <p class="lb-sub">Only the fastest survive. Are you on this list?</p>
+    </div>
+
+    <div class="lb-filters">
+      <button class="lb-filter active" data-filter="all">All Modes</button>
+      <button class="lb-filter" data-filter="Rookie">🟢 Rookie</button>
+      <button class="lb-filter" data-filter="Challenger">🟡 Challenger</button>
+      <button class="lb-filter" data-filter="Elite">🔴 Elite</button>
+      <button class="lb-clear" id="clearLbBtn">🗑 Clear</button>
+    </div>
+
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>TPS</th>
+            <th>Taps</th>
+            <th>Mode</th>
+            <th>Badge</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+      <div class="lb-empty hidden" id="lbEmpty">
+        <div class="empty-icon">🎮</div>
+        <div>No records yet. Be the first!</div>
+        <button class="cta-btn small" id="lbPlayBtn">Play Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORUM TAB ===================== -->
+  <section class="tab-content" id="tab-forum">
+    <div class="forum-header">
+      <h2 class="forum-title">💬 Speed Runners Forum</h2>
+      <p class="forum-sub">Share tips, flex your scores, challenge rivals.</p>
+    </div>
+
+    <div class="forum-post-form">
+      <input type="text" id="forumName" placeholder="Your name..." maxlength="20"/>
+      <textarea id="forumMsg" placeholder="Share your score, tip, or challenge..." maxlength="300"></textarea>
+      <button class="post-btn" id="postBtn">📢 Post</button>
+    </div>
+
+    <div class="forum-posts" id="forumPosts">
+      <!-- Seeded with default posts by JS -->
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
